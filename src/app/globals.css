@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --petrol: #15333b;
+  --bone: #f3eee6;
+  --steel: #5b7c85;
+  --amber: #e08a2b;
+  --ink: #182022;
+  --mist: #dfe6e4;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--amber);
+  color: #fff;
+}
+
+/* Visible keyboard focus, on-brand */
+:where(a, button, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-body text-eyebrow uppercase;
+  }
+  .h-display {
+    @apply font-display font-extrabold tracking-tight;
+  }
+  /* Primary amber CTA */
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-amber px-6 py-3.5
+      font-display text-[0.98rem] font-bold tracking-tight text-white
+      shadow-amber transition-all duration-200 hover:bg-amber-d hover:-translate-y-0.5;
+  }
+  /* Ghost CTA on dark */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30
+      px-6 py-3.5 font-display text-[0.98rem] font-bold tracking-tight text-bone
+      transition-all duration-200 hover:border-amber hover:text-amber;
+  }
+}
+
+/* The skeletal spine: draw-on reveal of the connective path */
+@keyframes spine-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.spine-path {
+  stroke-dasharray: var(--spine-len, 1400);
+  stroke-dashoffset: var(--spine-len, 1400);
+  animation: spine-draw 2.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .spine-path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .animate-nodePulse {
+    animation: none !important;
+    opacity: 0.7 !important;
+  }
+}
